@@ -1,0 +1,15 @@
+{
+  "name": "@awesome-os/kernel-patches",
+  "version": "0.0.0-t425d2c5e.95938618.2de7ff21.0",
+  "type": "module",
+  "description": "Awesome-OS Kernel Patches Native Capability (BORE, sched_ext, BBRv3, Clang -O3 ThinLTO, legacy/embedded, NVIDIA open GPU modules)",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/kernel-patches.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "Apache-2.0"
+}

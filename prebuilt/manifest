@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/kernel-patches (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t425d2c5e.95938618.2de7ff21.0
+abi=425d2c5e
+signature=95938618
+impl=2de7ff21
+version=0.0.0-t425d2c5e.95938618.2de7ff21.0
+release=https://github.com/awesome-os/kernel-patches/releases/download/v0.0.0-t425d2c5e.95938618.2de7ff21.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=d7ee3c8d3a9750dcc0d68f278848840884926c6792f62ae77a33cae3f4b198d0
+linux_x86_64=d7ee3c8d3a9750dcc0d68f278848840884926c6792f62ae77a33cae3f4b198d0
+linux_aarch64=d7ee3c8d3a9750dcc0d68f278848840884926c6792f62ae77a33cae3f4b198d0
+darwin_arm64=d7ee3c8d3a9750dcc0d68f278848840884926c6792f62ae77a33cae3f4b198d0

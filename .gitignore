@@ -1,0 +1,4 @@
+dist/
+.buildchain/
+node_modules/
+.awesome-oci/

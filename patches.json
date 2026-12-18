@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "defaultProfile": "default",
+  "supportedArchitectures": [
+    "x86_64",
+    "x86_64_v3",
+    "x86_64_v4",
+    "znver4",
+    "aarch64",
+    "riscv64"
+  ],
+  "patchsets": [
+    {
+      "id": "bore-scheduler",
+      "name": "BORE Burst-Oriented Response Enhancer Scheduler",
+      "category": "scheduler",
+      "description": "Burst-Oriented Response Enhancer (BORE) CPU scheduler patchset for low-latency interactive desktop and compositor responsiveness.",
+      "upstream": "https://github.com/firelzrd/bore-scheduler",
+      "architectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "profiles": [
+        "default",
+        "desktop",
+        "performance",
+        "gaming"
+      ],
+      "kconfig": {
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": []
+    },
+    {
+      "id": "sched-ext",
+      "name": "sched_ext BPF Extensible Scheduler",
+      "category": "scheduler",
+      "description": "Enables CONFIG_SCHED_CLASS_EXT=y and BPF JIT/BTF support for hot-swappable userspace BPF schedulers (scx_lavd, scx_rusty, scx_bpfland).",
+      "upstream": "https://github.com/sched-ext/scx",
+      "architectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64",
+        "riscv64"
+      ],
+      "profiles": [
+        "default",
+        "desktop",
+        "performance",
+        "gaming",
+        "server"
+      ],
+      "kconfig": {
+        "CONFIG_SCHED_CLASS_EXT": "y",
+        "CONFIG_BPF_SYSCALL": "y",
+        "CONFIG_BPF_JIT": "y",
+        "CONFIG_DEBUG_INFO_BTF": "y"
+      },
+      "compilerFlags": []
+    },
+    {
+      "id": "bbr3-tcp",
+      "name": "TCP BBRv3 Congestion Control",
+      "category": "network",
+      "description": "BBRv3 TCP congestion control with Fair Queueing (FQ) pacing for low-latency, high-throughput networking.",
+      "upstream": "https://github.com/google/bbr",
+      "architectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64",
+        "riscv64"
+      ],
+      "profiles": [
+        "default",
+        "desktop",
+        "performance",
+        "gaming",
+        "server",
+        "lts",
+        "embedded",
+        "legacy"
+      ],
+      "kconfig": {
+        "CONFIG_TCP_CONG_BBR": "y",
+        "CONFIG_DEFAULT_BBR": "y",
+        "CONFIG_DEFAULT_TCP_CONG": "\"bbr\"",
+        "CONFIG_NET_SCH_FQ": "y",
+        "CONFIG_NET_SCH_FQ_CODEL": "y"
+      },
+      "compilerFlags": []
+    },
+    {
+      "id": "clang-o3-lto",
+      "name": "Clang -O3 + ThinLTO Compiler Profile",
+      "category": "compiler",
+      "description": "Clang/LLVM -O3 optimization with ThinLTO for modern performance targets (x86_64_v3, x86_64_v4, znver4, aarch64).",
+      "upstream": "https://llvm.org/",
+      "architectures": [
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "profiles": [
+        "default",
+        "desktop",
+        "performance",
+        "gaming",
+        "server"
+      ],
+      "kconfig": {
+        "CONFIG_CC_IS_CLANG": "y",
+        "CONFIG_LTO_CLANG_THIN": "y",
+        "CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE_O3": "y",
+        "CONFIG_INIT_STACK_NONE": "n"
+      },
+      "compilerFlags": [
+        "LLVM=1",
+        "LLVM_IAS=1",
+        "KCFLAGS=-O3"
+      ],
+      "archCompilerFlags": {
+        "x86_64_v3": [
+          "-march=x86-64-v3",
+          "-O3",
+          "-flto=thin"
+        ],
+        "x86_64_v4": [
+          "-march=x86-64-v4",
+          "-O3",
+          "-flto=thin"
+        ],
+        "znver4": [
+          "-march=znver4",
+          "-mtune=znver4",
+          "-O3",
+          "-flto=thin"
+        ],
+        "aarch64": [
+          "-target",
+          "aarch64-linux-gnu",
+          "-O3",
+          "-flto=thin"
+        ]
+      }
+    },
+    {
+      "id": "legacy-and-embedded",
+      "name": "Legacy x86_64 & Embedded SBC / RISC-V Minimal Profile",
+      "category": "compatibility",
+      "description": "Baseline x86_64 compatibility, aarch64 Raspberry Pi / SBC device-tree support, and riscv64 minimal low-footprint configs.",
+      "upstream": "https://kernel.org/",
+      "architectures": [
+        "x86_64",
+        "aarch64",
+        "riscv64"
+      ],
+      "profiles": [
+        "default",
+        "legacy",
+        "embedded",
+        "lts"
+      ],
+      "kconfig": {
+        "CONFIG_EXPERT": "y",
+        "CONFIG_EMBEDDED": "y",
+        "CONFIG_OF": "y",
+        "CONFIG_EFI_STUB": "y"
+      },
+      "archKconfig": {
+        "x86_64": {
+          "CONFIG_GENERIC_CPU": "y",
+          "CONFIG_LEGACY_VSYSCALL_XONLY": "y"
+        },
+        "aarch64": {
+          "CONFIG_ARCH_BCM2835": "y",
+          "CONFIG_ARCH_ROCKCHIP": "y",
+          "CONFIG_ARM64_4K_PAGES": "y"
+        },
+        "riscv64": {
+          "CONFIG_ARCH_VIRT": "y",
+          "CONFIG_RISCV_ISA_C": "y",
+          "CONFIG_SOC_STARFIVE": "y"
+        }
+      },
+      "compilerFlags": [
+        "KCFLAGS=-O2"
+      ],
+      "archCompilerFlags": {
+        "x86_64": [
+          "-march=x86-64",
+          "-O2"
+        ],
+        "aarch64": [
+          "-target",
+          "aarch64-linux-gnu",
+          "-O2"
+        ],
+        "riscv64": [
+          "-target",
+          "riscv64-linux-gnu",
+          "-Os"
+        ]
+      }
+    },
+    {
+      "id": "open-gpu-modules",
+      "name": "NVIDIA Open GPU Kernel Modules ABI Alignment",
+      "category": "gpu",
+      "description": "Aligns DRM/KMS, HMM, DMA-BUF, and kernel module ABI symbols for NVIDIA open-gpu-kernel-modules.",
+      "upstream": "https://github.com/NVIDIA/open-gpu-kernel-modules",
+      "architectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "profiles": [
+        "default",
+        "desktop",
+        "performance",
+        "gaming",
+        "lts"
+      ],
+      "kconfig": {
+        "CONFIG_DRM": "y",
+        "CONFIG_DRM_KMS_HELPER": "y",
+        "CONFIG_HMM_MIRROR": "y",
+        "CONFIG_MMU_NOTIFIER": "y",
+        "CONFIG_DMA_SHARED_BUFFER": "y",
+        "CONFIG_SYNC_FILE": "y",
+        "CONFIG_ZONE_DEVICE": "y"
+      },
+      "compilerFlags": []
+    }
+  ]
+}
