@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "defaultProfile": "default",
+  "defaultFlavor": "default-bore",
   "supportedArchitectures": [
     "x86_64",
     "x86_64_v3",
@@ -243,6 +244,383 @@
         "CONFIG_ZONE_DEVICE": "y"
       },
       "compilerFlags": []
+    }
+  ],
+  "flavors": [
+    {
+      "id": "default-bore",
+      "name": "Default BORE",
+      "cachyosEquivalent": "linux-cachyos",
+      "description": "Default Awesome-OS desktop and compositor kernel flavor with BORE scheduler, sched_ext, BBRv3, Clang -O3 ThinLTO, and 1000Hz tick rate.",
+      "kernelSeries": "mainline",
+      "scheduler": "bore",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "patchsetIds": [
+        "bore-scheduler",
+        "sched-ext",
+        "bbr3-tcp",
+        "clang-o3-lto",
+        "open-gpu-modules"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-bore\"",
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-bore-cachy.patch",
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "lts",
+      "name": "LTS BORE",
+      "cachyosEquivalent": "linux-cachyos-lts",
+      "description": "Long-Term Support kernel ABI with BORE responsiveness, BBRv3 networking, and NVIDIA open GPU module ABI alignment.",
+      "kernelSeries": "lts",
+      "scheduler": "bore",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "patchsetIds": [
+        "bore-scheduler",
+        "bbr3-tcp",
+        "open-gpu-modules"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-lts\"",
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000",
+        "CONFIG_MODVERSIONS": "y"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-bore-cachy.patch",
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "eevdf",
+      "name": "Mainline EEVDF",
+      "cachyosEquivalent": "linux-cachyos-eevdf",
+      "description": "Mainline EEVDF scheduler without BORE modifications, paired with BBRv3 congestion control and sched_ext BPF extensibility.",
+      "kernelSeries": "mainline",
+      "scheduler": "eevdf",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64",
+        "riscv64"
+      ],
+      "patchsetIds": [
+        "sched-ext",
+        "bbr3-tcp",
+        "clang-o3-lto",
+        "open-gpu-modules"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-eevdf\"",
+        "CONFIG_SCHED_BORE": "n",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "bmq",
+      "name": "Project C BMQ",
+      "cachyosEquivalent": "linux-cachyos-bmq",
+      "description": "Project C BitMap Queue (BMQ) alternative CPU scheduler tuned for desktop and gaming latency.",
+      "kernelSeries": "mainline",
+      "scheduler": "bmq",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "patchsetIds": [
+        "bbr3-tcp",
+        "clang-o3-lto",
+        "open-gpu-modules"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-bmq\"",
+        "CONFIG_SCHED_ALT": "y",
+        "CONFIG_SCHED_BMQ": "y",
+        "CONFIG_SCHED_BORE": "n",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-prjc-cachy.patch",
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "rt-bore",
+      "name": "PREEMPT_RT BORE",
+      "cachyosEquivalent": "linux-cachyos-rt-bore",
+      "description": "Deterministic PREEMPT_RT real-time kernel combined with BORE scheduling for pro-audio and ultra-low jitter workloads.",
+      "kernelSeries": "mainline",
+      "scheduler": "rt-bore",
+      "hz": 1000,
+      "preemption": "rt",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "patchsetIds": [
+        "bore-scheduler",
+        "bbr3-tcp",
+        "clang-o3-lto"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-rt-bore\"",
+        "CONFIG_EXPERT": "y",
+        "CONFIG_PREEMPT_RT": "y",
+        "CONFIG_PREEMPT": "n",
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_HIGH_RES_TIMERS": "y",
+        "CONFIG_NO_HZ_FULL": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-bore-cachy.patch",
+        "misc/0001-rt-i915.patch"
+      ]
+    },
+    {
+      "id": "hardened",
+      "name": "Hardened Security",
+      "cachyosEquivalent": "linux-cachyos-hardened",
+      "description": "Security-hardened kernel with hardened usercopy, slab freelist hardening, kernel lockdown LSM, and zero-on-alloc/free protections.",
+      "kernelSeries": "mainline",
+      "scheduler": "eevdf",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64",
+        "riscv64"
+      ],
+      "patchsetIds": [
+        "bbr3-tcp",
+        "clang-o3-lto"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-hardened\"",
+        "CONFIG_HARDENED_USERCOPY": "y",
+        "CONFIG_SLAB_FREELIST_HARDENED": "y",
+        "CONFIG_SLAB_FREELIST_RANDOM": "y",
+        "CONFIG_SHUFFLE_PAGE_ALLOCATOR": "y",
+        "CONFIG_SECURITY_LOCKDOWN_LSM": "y",
+        "CONFIG_SECURITY_LOCKDOWN_LSM_EARLY": "y",
+        "CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY": "y",
+        "CONFIG_INIT_ON_ALLOC_DEFAULT_ON": "y",
+        "CONFIG_INIT_ON_FREE_DEFAULT_ON": "y",
+        "CONFIG_BPF_UNPRIV_DEFAULT_OFF": "y",
+        "CONFIG_RANDOMIZE_KSTACK_OFFSET_DEFAULT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [
+        "-fstack-protector-strong"
+      ],
+      "upstreamPatches": [
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Server Throughput",
+      "cachyosEquivalent": "linux-cachyos-server",
+      "description": "300Hz throughput-oriented server kernel with BBRv3, VirtIO, and NVMe drivers and zero desktop audio/compositor overhead.",
+      "kernelSeries": "mainline",
+      "scheduler": "eevdf",
+      "hz": 300,
+      "preemption": "voluntary",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64",
+        "riscv64"
+      ],
+      "patchsetIds": [
+        "sched-ext",
+        "bbr3-tcp",
+        "clang-o3-lto"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-server\"",
+        "CONFIG_HZ_300": "y",
+        "CONFIG_HZ": "300",
+        "CONFIG_HZ_1000": "n",
+        "CONFIG_PREEMPT_VOLUNTARY": "y",
+        "CONFIG_PREEMPT": "n",
+        "CONFIG_SCHED_BORE": "n",
+        "CONFIG_VIRTIO": "y",
+        "CONFIG_VIRTIO_PCI": "y",
+        "CONFIG_VIRTIO_BLK": "y",
+        "CONFIG_VIRTIO_NET": "y",
+        "CONFIG_BLK_DEV_NVME": "y",
+        "CONFIG_NVME_CORE": "y",
+        "CONFIG_SOUND": "n"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "deckify",
+      "name": "Deckify Handheld",
+      "cachyosEquivalent": "linux-cachyos-deckify",
+      "description": "Handheld gaming kernel tuned for Steam Deck and x86_64 handhelds with HDR display pipeline, TDP/EC control, and BORE scheduling.",
+      "kernelSeries": "mainline",
+      "scheduler": "bore",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4"
+      ],
+      "patchsetIds": [
+        "bore-scheduler",
+        "sched-ext",
+        "bbr3-tcp",
+        "clang-o3-lto"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-deckify\"",
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_AMD_PMC": "y",
+        "CONFIG_DRM": "y",
+        "CONFIG_DRM_AMD_DC_HDR": "y",
+        "CONFIG_HID_STEAM": "y",
+        "CONFIG_STEAM_DECK_TDP": "y",
+        "CONFIG_SENSORS_JUPITER": "y",
+        "CONFIG_SND_SOC_AMD_VANGOGH_MACH": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-bore-cachy.patch",
+        "misc/0001-acpi-call.patch"
+      ]
+    },
+    {
+      "id": "rc",
+      "name": "Release Candidate Mainline",
+      "cachyosEquivalent": "linux-cachyos-rc",
+      "description": "Tracking mainline Linux release candidate tree with BORE, sched_ext, BBRv3, Clang -O3 ThinLTO, and open GPU ABI alignment.",
+      "kernelSeries": "rc",
+      "scheduler": "bore",
+      "hz": 1000,
+      "preemption": "full",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "x86_64_v4",
+        "znver4",
+        "aarch64"
+      ],
+      "patchsetIds": [
+        "bore-scheduler",
+        "sched-ext",
+        "bbr3-tcp",
+        "clang-o3-lto",
+        "open-gpu-modules"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-rc\"",
+        "CONFIG_SCHED_BORE": "y",
+        "CONFIG_PREEMPT": "y",
+        "CONFIG_HZ_1000": "y",
+        "CONFIG_HZ": "1000"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": [
+        "sched/0001-bore-cachy.patch",
+        "misc/dkms-clang.patch"
+      ]
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded & Legacy Minimal",
+      "cachyosEquivalent": "linux-cachyos-embedded",
+      "description": "Minimal-footprint kernel flavor for aarch64 SBCs, riscv64 boards, and legacy x86_64 hardware with size optimization and 250Hz ticks.",
+      "kernelSeries": "embedded",
+      "scheduler": "eevdf",
+      "hz": 250,
+      "preemption": "voluntary",
+      "supportedArchitectures": [
+        "x86_64",
+        "aarch64",
+        "riscv64"
+      ],
+      "patchsetIds": [
+        "legacy-and-embedded",
+        "bbr3-tcp"
+      ],
+      "kconfig": {
+        "CONFIG_LOCALVERSION": "\"-awesome-embedded\"",
+        "CONFIG_CC_OPTIMIZE_FOR_SIZE": "y",
+        "CONFIG_HZ_250": "y",
+        "CONFIG_HZ": "250",
+        "CONFIG_PREEMPT_VOLUNTARY": "y",
+        "CONFIG_EMBEDDED": "y",
+        "CONFIG_EXPERT": "y",
+        "CONFIG_SOUND": "n",
+        "CONFIG_DEBUG_KERNEL": "n"
+      },
+      "compilerFlags": [],
+      "upstreamPatches": []
     }
   ]
 }

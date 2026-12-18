@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepo": "CachyOS/kernel-patches",
+  "series": "7.4",
+  "sourceUrl": "https://api.github.com/repos/CachyOS/kernel-patches/contents/7.4",
+  "fallback": false,
+  "patchCount": 15,
+  "patches": [
+    {
+      "filename": "0001-acpi-call.patch",
+      "path": "7.4/misc/0001-acpi-call.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/0001-acpi-call.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-acpi-call.patch",
+      "sha256": "d87bd62ff2743e5695335c002ba41e53ee82cfb007e3795171002cba0eb8ee4e",
+      "size": 15899
+    },
+    {
+      "filename": "0001-aufs-7.4-merge-v20260914.patch",
+      "path": "7.4/misc/0001-aufs-7.4-merge-v20260914.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/0001-aufs-7.4-merge-v20260914.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-aufs-7.4-merge-v20260914.patch",
+      "sha256": "8baa76ec8a95c8a8e0fd378dddd7ac1b32af5e481aeaae2fd1b11fa5fd8f19e3",
+      "size": 1002334
+    },
+    {
+      "filename": "0001-rt-i915.patch",
+      "path": "7.4/misc/0001-rt-i915.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/0001-rt-i915.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-rt-i915.patch",
+      "sha256": "c843263e2ecb21ec7e5e659000c11518f085678eb0dca136fa5b7dab7eab2bec",
+      "size": 8818
+    },
+    {
+      "filename": "dkms-clang.patch",
+      "path": "7.4/misc/dkms-clang.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/dkms-clang.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/dkms-clang.patch",
+      "sha256": "46d28ca9ae66a15024747f7c0f45ab0e75a2ccbabd51b34cba076448596bf9ce",
+      "size": 1853
+    },
+    {
+      "filename": "0001-Enable-atomic-kernel-modesetting-by-default.patch",
+      "path": "7.4/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch",
+      "sha256": "163c57160cc1033020680f638b44ebd94b496152dcd8951e87d5077d4d5c2009",
+      "size": 1508
+    },
+    {
+      "filename": "0002-fix-hw-cursor-kde.patch",
+      "path": "7.4/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch",
+      "sha256": "c1a1cf05dd12efd67858180461ad97a6ebe206b55b56df207854b322ce734613",
+      "size": 1630
+    },
+    {
+      "filename": "0003-Fix-build-on-Linux-7.4.patch",
+      "path": "7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch",
+      "sha256": "44bf77b6575b6e4cd8a1736e477d897322c4d02c5fa95fc9937ddeaf29905532",
+      "size": 11200
+    },
+    {
+      "filename": "0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch",
+      "path": "7.4/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch",
+      "sha256": "e5ed3b47e03065115b1dcb82f45b7f4f64fa7739570e563ceaf1338f5835c564",
+      "size": 1722
+    },
+    {
+      "filename": "0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch",
+      "path": "7.4/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch",
+      "sha256": "dcbce21a16a008a7371014220cff1153ad9893b8d095b2024066275d4c953bee",
+      "size": 5951
+    },
+    {
+      "filename": "0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch",
+      "path": "7.4/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch",
+      "sha256": "70dc137a9bd6e95ae4b9e296acc24d3e13a138786c6f5dd549dcbcd3a3305906",
+      "size": 1821
+    },
+    {
+      "filename": "0004-Open-sysfs-config-from-the-userspace-root-on-7.3.patch",
+      "path": "7.4/misc/nvidia/0004-Open-sysfs-config-from-the-userspace-root-on-7.3.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia/0004-Open-sysfs-config-from-the-userspace-root-on-7.3.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia/0004-Open-sysfs-config-from-the-userspace-root-on-7.3.patch",
+      "sha256": "a6bbae1da91bead7030ed78a161dedd2dc8d38d495ef87af24673642ef1d7ca9",
+      "size": 1985
+    },
+    {
+      "filename": "0005-Fix-build-on-Linux-7.4.patch",
+      "path": "7.4/misc/nvidia/0005-Fix-build-on-Linux-7.4.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia/0005-Fix-build-on-Linux-7.4.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia/0005-Fix-build-on-Linux-7.4.patch",
+      "sha256": "a220dfd01d800c1627ee10ece40cd6e21e3827122acfc4b1ddc3ec632c30a191",
+      "size": 4802
+    },
+    {
+      "filename": "0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch",
+      "path": "7.4/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch",
+      "sha256": "a60398bc48da91d43190278abbb73b6b2b49b9e24870790487e1301c6b66989c",
+      "size": 3847
+    },
+    {
+      "filename": "0001-bore-cachy.patch",
+      "path": "7.4/sched/0001-bore-cachy.patch",
+      "category": "sched",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/sched/0001-bore-cachy.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/sched/0001-bore-cachy.patch",
+      "sha256": "0b6b39d11790bec5aed0ccef383637dcd795b671c1af947fedbf6bf563ad2b53",
+      "size": 44973
+    },
+    {
+      "filename": "0001-prjc-cachy.patch",
+      "path": "7.4/sched/0001-prjc-cachy.patch",
+      "category": "sched",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/sched/0001-prjc-cachy.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/sched/0001-prjc-cachy.patch",
+      "sha256": "90f24652398a95db79802b59b38719ee5052e872adf3b4a854912ff79b09979d",
+      "size": 330931
+    }
+  ]
+}

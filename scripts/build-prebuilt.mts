@@ -34,7 +34,7 @@ const res = toolchain.syncAndPackPrebuilt({
   rootDir: root,
   repoSlug: 'awesome-os/kernel-patches',
   abiFiles: ['patches.json'],
-  implFiles: ['src/index.mts', 'src/capability.mts'],
+  implFiles: ['src/index.mts', 'src/capability.mts', 'patches-lock.json'],
   pack: args.includes('--pack'),
 });
 

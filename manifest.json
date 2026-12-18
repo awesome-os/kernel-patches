@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.awesome-os.kernel-patches",
   "name": "Awesome-OS Kernel Patches Capability",
-  "version": "0.0.0-t425d2c5e.95938618.2de7ff21.0",
+  "version": "0.0.0-t62762ed1.857b4dc2.1181ff37.0",
   "license": "Apache-2.0",
   "author": "awesome-os",
-  "description": "Deterministic Linux kernel patchsets, Kconfig fragments, and multi-arch compiler profiles (BORE, sched_ext, BBRv3, Clang -O3 ThinLTO, legacy/embedded SBC & RISC-V, NVIDIA open GPU modules).",
+  "description": "Deterministic Linux kernel patchsets, 10 CachyOS-parity kernel flavors, Kconfig fragments, and multi-arch compiler profiles (BORE, EEVDF, BMQ, PREEMPT_RT, hardened, server, deckify, rc, embedded, sched_ext, BBRv3, Clang -O3 ThinLTO, NVIDIA open GPU modules).",
   "kinds": [
     "driver",
     "service"
@@ -19,7 +19,9 @@
     "patches.list",
     "patches.select",
     "patches.kconfig",
-    "patches.verify"
+    "patches.verify",
+    "patches.flavors",
+    "patches.flavorPlan"
   ],
   "requires": [],
   "entryPoints": {
@@ -28,8 +30,8 @@
   },
   "prebuilt": "prebuilt/manifest",
   "triplet": {
-    "abi": "425d2c5e",
-    "signature": "95938618",
-    "impl": "2de7ff21"
+    "abi": "62762ed1",
+    "signature": "857b4dc2",
+    "impl": "1181ff37"
   }
 }

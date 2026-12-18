@@ -1,0 +1,50 @@
+name: Sync Upstream CachyOS Kernel Patches
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-upstream-patches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kernel-patches capability
+        uses: actions/checkout@v4
+
+      - name: Checkout awesome-os/buildchain
+        uses: actions/checkout@v4
+        with:
+          repository: awesome-os/buildchain
+          path: .buildchain
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Sync upstream CachyOS/kernel-patches
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-cachyos-patches.mts
+
+      - name: Rebuild SemVer-Triplet prebuilt manifest & OCI layers
+        run: npm run build:prebuilt
+
+      - name: Run capability unit tests
+        run: npm test
+
+      - name: Commit updated patches-lock.json and prebuilt artifacts
+        run: |
+          git config user.name "awesome-os-bot"
+          git config user.email "awesome-os-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain patches-lock.json manifest.json package.json prebuilt/manifest)" ]; then
+            git add patches-lock.json manifest.json package.json prebuilt/manifest
+            git commit -m "chore(patches): sync upstream CachyOS kernel patches"
+            git push origin HEAD:main
+          else
+            echo "No upstream kernel patch changes detected."
+          fi

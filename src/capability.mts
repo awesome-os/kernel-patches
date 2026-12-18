@@ -6,11 +6,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  listFlavors,
   listPatchsets,
   renderKconfigFragment,
+  selectFlavorPatchPlan,
   selectPatchsetsForArch,
   verifyPatchsets,
   type KernelArch,
+  type KernelFlavor,
   type KernelPatchProfile,
   type KernelPatchset,
 } from './index.mts';
@@ -30,5 +33,8 @@ export function createKernelPatchesCapability() {
       renderKconfigFragment(patchsets, arch),
     'patches.verify': (patchsets: readonly KernelPatchset[], arch?: KernelArch) =>
       verifyPatchsets(patchsets, arch),
+    'patches.flavors': () => listFlavors(),
+    'patches.flavorPlan': (flavor: KernelFlavor, archTier?: KernelArch) =>
+      selectFlavorPatchPlan(flavor, archTier),
   };
 }
