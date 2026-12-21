@@ -4,7 +4,7 @@
   "series": "7.4",
   "sourceUrl": "https://api.github.com/repos/CachyOS/kernel-patches/contents/7.4",
   "fallback": false,
-  "patchCount": 15,
+  "patchCount": 18,
   "patches": [
     {
       "filename": "0001-acpi-call.patch",
@@ -23,6 +23,24 @@
       "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-aufs-7.4-merge-v20260914.patch",
       "sha256": "8baa76ec8a95c8a8e0fd378dddd7ac1b32af5e481aeaae2fd1b11fa5fd8f19e3",
       "size": 1002334
+    },
+    {
+      "filename": "0001-handheld.patch",
+      "path": "7.4/misc/0001-handheld.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/0001-handheld.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-handheld.patch",
+      "sha256": "9e88c97eeccc18bdbf8b7d34da3277476713552af127bf348b7c46d7871c37b8",
+      "size": 1358995
+    },
+    {
+      "filename": "0001-hardened.patch",
+      "path": "7.4/misc/0001-hardened.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/0001-hardened.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/0001-hardened.patch",
+      "sha256": "d2d4bf476f36699a1c78398c7da091d59b4bffe46449ac60ef7a32fe5da3f56e",
+      "size": 108530
     },
     {
       "filename": "0001-rt-i915.patch",
@@ -124,13 +142,22 @@
       "size": 3847
     },
     {
+      "filename": "0001-Remove-rtltool.patch",
+      "path": "7.4/misc/r8125/0001-Remove-rtltool.patch",
+      "category": "misc",
+      "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/misc/r8125/0001-Remove-rtltool.patch",
+      "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/r8125/0001-Remove-rtltool.patch",
+      "sha256": "2a28f2f610e9d7649f5f08b5049a6a5b6d9991469c0530267dae3c86f5e9cb42",
+      "size": 1728
+    },
+    {
       "filename": "0001-bore-cachy.patch",
       "path": "7.4/sched/0001-bore-cachy.patch",
       "category": "sched",
       "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/sched/0001-bore-cachy.patch",
       "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/sched/0001-bore-cachy.patch",
-      "sha256": "0b6b39d11790bec5aed0ccef383637dcd795b671c1af947fedbf6bf563ad2b53",
-      "size": 44973
+      "sha256": "6c9002da1f726f40f4e56be2565d343e72b15c20b99f2a2edc55d0e48815ccaf",
+      "size": 45237
     },
     {
       "filename": "0001-prjc-cachy.patch",
@@ -138,8 +165,8 @@
       "category": "sched",
       "url": "https://raw.githubusercontent.com/CachyOS/kernel-patches/master/7.4/sched/0001-prjc-cachy.patch",
       "htmlUrl": "https://github.com/CachyOS/kernel-patches/blob/master/7.4/sched/0001-prjc-cachy.patch",
-      "sha256": "90f24652398a95db79802b59b38719ee5052e872adf3b4a854912ff79b09979d",
-      "size": 330931
+      "sha256": "64a66463b30832adf52c6a13b92d70bf71730b0a2c9298ac40368043b59d015e",
+      "size": 331476
     }
   ]
 }

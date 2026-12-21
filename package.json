@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/kernel-patches",
-  "version": "0.0.0-t62762ed1.857b4dc2.1181ff37.0",
+  "version": "0.0.0-t62762ed1.857b4dc2.99e7e544.0",
   "type": "module",
   "description": "Awesome-OS Kernel Patches Native Capability (10 CachyOS-parity kernel flavors, BORE, EEVDF, BMQ, PREEMPT_RT, hardened, server, deckify, rc, embedded, sched_ext, BBRv3, Clang -O3 ThinLTO, NVIDIA open GPU modules)",
   "exports": {

@@ -1,12 +1,12 @@
 # Release OCI layers for awesome-os/kernel-patches (data-only, SHA-256 pinned)
-# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t62762ed1.857b4dc2.1181ff37.0
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t62762ed1.857b4dc2.99e7e544.0
 abi=62762ed1
 signature=857b4dc2
-impl=1181ff37
-version=0.0.0-t62762ed1.857b4dc2.1181ff37.0
-release=https://github.com/awesome-os/kernel-patches/releases/download/v0.0.0-t62762ed1.857b4dc2.1181ff37.0
-source_commit=af72baef09e8d721996fcceb28d2efd90a89cc1e
-win32_x86_64=eb87c6956cc3ca2b7169bb36b300867718f6f46a3d52eb1f5504503ec2fe81df
-linux_x86_64=eb87c6956cc3ca2b7169bb36b300867718f6f46a3d52eb1f5504503ec2fe81df
-linux_aarch64=eb87c6956cc3ca2b7169bb36b300867718f6f46a3d52eb1f5504503ec2fe81df
-darwin_arm64=eb87c6956cc3ca2b7169bb36b300867718f6f46a3d52eb1f5504503ec2fe81df
+impl=99e7e544
+version=0.0.0-t62762ed1.857b4dc2.99e7e544.0
+release=https://github.com/awesome-os/kernel-patches/releases/download/v0.0.0-t62762ed1.857b4dc2.99e7e544.0
+source_commit=38cbe053f306ff74caf41305334007f7b5f2e0f5
+win32_x86_64=c5028255284497d327530071f44d5825e1600ce4c9aa6bdb53fa4dc748970200
+linux_x86_64=c5028255284497d327530071f44d5825e1600ce4c9aa6bdb53fa4dc748970200
+linux_aarch64=c5028255284497d327530071f44d5825e1600ce4c9aa6bdb53fa4dc748970200
+darwin_arm64=c5028255284497d327530071f44d5825e1600ce4c9aa6bdb53fa4dc748970200
